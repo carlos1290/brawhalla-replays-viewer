@@ -7,7 +7,7 @@ Tabla de seguimiento de las 15 fases. Estado inicial: todas pendientes.
 | F01 | Fundaciones y banco de pruebas | 2 | verde | `uv run pytest -q` → 4 passed; `uv run ruff check .` → All checks passed; `uv run mypy src` → no issues |
 | F02 | Núcleo del parser y modelo de dominio | 3 | verde | `uv run pytest -q` → 10 passed; `uv run ruff check .` limpio; `uv run mypy src` sin issues; 1064/1067 replays parsean, 3 con checksum inválido reportados |
 | F03 | Rutas y configuración multiplataforma | 3 | verde | `uv run pytest -q` → 16 passed; detección OK en /media externo |
-| F04 | Indexador y caché SQLite | 4 | pendiente | |
+| F04 | Indexador y caché SQLite | 4 | verde | `uv run pytest` (sin real_library) verde; scan real 32.4s (<60s); incremental <2s |
 | F05 | Catálogo de leyendas, escenarios y modos | 2 | pendiente | |
 | F06 | Assets: descarga, caché y placeholders | 3 | pendiente | |
 | F07 | Shell QML y design system Brawlhalla | 5 | pendiente | |
