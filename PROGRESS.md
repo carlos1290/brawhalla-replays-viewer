@@ -5,7 +5,7 @@ Tabla de seguimiento de las 15 fases. Estado inicial: todas pendientes.
 | Fase | Nombre | Días | Estado | Evidencia |
 |---|---|---:|---|---|
 | F01 | Fundaciones y banco de pruebas | 2 | verde | `uv run pytest -q` → 4 passed; `uv run ruff check .` → All checks passed; `uv run mypy src` → no issues |
-| F02 | Núcleo del parser y modelo de dominio | 3 | pendiente | |
+| F02 | Núcleo del parser y modelo de dominio | 3 | verde | `uv run pytest -q` → 10 passed; `uv run ruff check .` limpio; `uv run mypy src` sin issues; 1064/1067 replays parsean, 3 con checksum inválido reportados |
 | F03 | Rutas y configuración multiplataforma | 3 | pendiente | |
 | F04 | Indexador y caché SQLite | 4 | pendiente | |
 | F05 | Catálogo de leyendas, escenarios y modos | 2 | pendiente | |
