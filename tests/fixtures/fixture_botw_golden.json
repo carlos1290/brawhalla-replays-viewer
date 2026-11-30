@@ -1,0 +1,74 @@
+{
+  "version": 271,
+  "playlist_id": 52,
+  "playlist_name": "PlaylistType_BOTW_DisplayName",
+  "online": true,
+  "level_id": 26,
+  "settings": {
+    "duration": 300,
+    "round_duration": 30,
+    "starting_lives": 0,
+    "game_speed": 100,
+    "damage_multiplier": 100,
+    "max_players": 4,
+    "scoring_type_id": 3,
+    "score_to_win": 3
+  },
+  "players": [
+    {
+      "entity_id": 1,
+      "name": "b0rt",
+      "team": 1,
+      "is_bot": false,
+      "heroes": [
+        62
+      ]
+    },
+    {
+      "entity_id": 2,
+      "name": "Nobus",
+      "team": 1,
+      "is_bot": false,
+      "heroes": [
+        50
+      ]
+    },
+    {
+      "entity_id": 3,
+      "name": "zzzx4xd",
+      "team": 2,
+      "is_bot": false,
+      "heroes": [
+        5
+      ]
+    },
+    {
+      "entity_id": 4,
+      "name": "arturerelfi",
+      "team": 2,
+      "is_bot": false,
+      "heroes": [
+        69
+      ]
+    }
+  ],
+  "results": [
+    {
+      "length": 126192,
+      "scores": {
+        "1": 2,
+        "2": 2,
+        "3": 1,
+        "4": 1
+      }
+    }
+  ],
+  "deaths_count": 0,
+  "inputs_count": {
+    "1": 969,
+    "2": 414,
+    "3": 632,
+    "4": 1089
+  },
+  "length_ms": 126192
+}

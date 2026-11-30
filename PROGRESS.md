@@ -1,0 +1,23 @@
+# PROGRESS.md — BH Replay Studio
+
+Tabla de seguimiento de las 15 fases. Estado inicial: todas pendientes.
+
+| Fase | Nombre | Días | Estado | Evidencia |
+|---|---|---:|---|---|
+| F01 | Fundaciones y banco de pruebas | 2 | verde | `uv run pytest -q` → 4 passed; `uv run ruff check .` → All checks passed; `uv run mypy src` → no issues |
+| F02 | Núcleo del parser y modelo de dominio | 3 | pendiente | |
+| F03 | Rutas y configuración multiplataforma | 3 | pendiente | |
+| F04 | Indexador y caché SQLite | 4 | pendiente | |
+| F05 | Catálogo de leyendas, escenarios y modos | 2 | pendiente | |
+| F06 | Assets: descarga, caché y placeholders | 3 | pendiente | |
+| F07 | Shell QML y design system Brawlhalla | 5 | pendiente | |
+| F08 | Pantalla Biblioteca | 4 | pendiente | |
+| F09 | Panel derecho «Match Card» | 3 | pendiente | |
+| F10 | Visor de replay: timeline y transporte | 6 | pendiente | |
+| F11 | Export «Cine» | 7 | pendiente | |
+| F12 | Grabador de pantalla y «Abrir en Brawlhalla» | 6 | pendiente | |
+| F13 | Teatro y compartir | 2 | pendiente | |
+| F14 | Empaquetado y CI multiplataforma | 5 | pendiente | |
+| F15 | QA, rendimiento, i18n y release 1.0 | 4 | pendiente | |
+
+Total: 59 días efectivos.

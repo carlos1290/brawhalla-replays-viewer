@@ -1,0 +1,52 @@
+{
+  "version": 270,
+  "playlist_id": 6,
+  "playlist_name": "PlaylistType_1v1Ranked_DisplayName",
+  "online": true,
+  "level_id": 223,
+  "settings": {
+    "duration": 480,
+    "round_duration": 0,
+    "starting_lives": 3,
+    "game_speed": 100,
+    "damage_multiplier": 100,
+    "max_players": 2,
+    "scoring_type_id": 2,
+    "score_to_win": 0
+  },
+  "players": [
+    {
+      "entity_id": 1,
+      "name": "nicolasguzman",
+      "team": 1,
+      "is_bot": false,
+      "heroes": [
+        71
+      ]
+    },
+    {
+      "entity_id": 2,
+      "name": "zzzx4xd",
+      "team": 2,
+      "is_bot": false,
+      "heroes": [
+        30
+      ]
+    }
+  ],
+  "results": [
+    {
+      "length": 228144,
+      "scores": {
+        "1": 1,
+        "2": 2
+      }
+    }
+  ],
+  "deaths_count": 5,
+  "inputs_count": {
+    "1": 1741,
+    "2": 1243
+  },
+  "length_ms": 228144
+}
