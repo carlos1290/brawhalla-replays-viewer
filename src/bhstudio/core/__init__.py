@@ -19,6 +19,7 @@ from .replay import (
 )
 
 __all__ = [
+    "assets",
     "catalog",
     "paths",
     "Face",

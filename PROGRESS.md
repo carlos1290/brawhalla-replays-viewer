@@ -9,7 +9,7 @@ Tabla de seguimiento de las 15 fases. Estado inicial: todas pendientes.
 | F03 | Rutas y configuración multiplataforma | 3 | verde | `uv run pytest -q` → 16 passed; detección OK en /media externo |
 | F04 | Indexador y caché SQLite | 4 | verde | `uv run pytest` (sin real_library) verde; scan real 32.4s (<60s); incremental <2s |
 | F05 | Catálogo de leyendas, escenarios y modos | 2 | verde | fallback visible; stages/playlists resuelven; tests verdes |
-| F06 | Assets: descarga, caché y placeholders | 3 | pendiente | |
+| F06 | Assets: descarga, caché y placeholders | 3 | verde | tests assets verdes; hash inválido re-descarga |
 | F07 | Shell QML y design system Brawlhalla | 5 | pendiente | |
 | F08 | Pantalla Biblioteca | 4 | pendiente | |
 | F09 | Panel derecho «Match Card» | 3 | pendiente | |
