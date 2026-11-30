@@ -1,5 +1,6 @@
 """Núcleo de BH Replay Studio: parser, catálogo, rutas, assets."""
 
+from . import paths
 from .replay import (
     Face,
     GameSettings,
@@ -18,6 +19,7 @@ from .replay import (
 )
 
 __all__ = [
+    "paths",
     "Face",
     "GameSettings",
     "Header",
