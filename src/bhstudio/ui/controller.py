@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import shutil
+import time
 import webbrowser
 from pathlib import Path
 
@@ -62,6 +63,28 @@ class AppController(QObject):
             return str(out)
         except Exception as exc:  # noqa: BLE001
             return f"ERROR: {exc}"
+
+    @Slot(str, int, result=str)
+    def playAndRecord(self, replay_path: str, seconds: int) -> str:
+        """Copia el replay, lanza Brawlhalla y graba la pantalla automáticamente."""
+        try:
+            target_dir = paths.detect_replay_dir()
+            if target_dir is None:
+                target_dir = Path.home() / "BrawlhallaReplays"
+                target_dir.mkdir(parents=True, exist_ok=True)
+            src = Path(replay_path)
+            if src.exists():
+                shutil.copy2(src, target_dir / src.name)
+            webbrowser.open("steam://rungameid/291550")
+            time.sleep(8)
+            out = Path.home() / "BrawlhallaReplays" / "gameplay.mp4"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            record_screen(out, duration=float(seconds), fps=30)
+            self._video_path = str(out)
+            self.videoPathChanged.emit()
+            return str(out)
+        except Exception as exc:  # noqa: BLE001
+            return "ERROR: " + str(exc)
 
     @Slot()
     def openBrawlhalla(self) -> None:

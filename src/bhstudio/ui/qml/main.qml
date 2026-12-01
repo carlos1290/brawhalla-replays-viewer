@@ -156,6 +156,10 @@ ApplicationWindow {
                 onClicked: appController.recordGameplay(30)
             }
             Button {
+                text: "Reproducir en Brawlhalla y grabar (60s)"
+                onClicked: { if (libraryModel.selected.path) appController.playAndRecord(libraryModel.selected.path, 60) }
+            }
+            Button {
                 text: "Abrir en Brawlhalla"
                 onClicked: appController.openBrawlhalla()
             }
