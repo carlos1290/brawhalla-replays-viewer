@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtMultimedia
 
 ApplicationWindow {
     id: window
@@ -132,7 +133,10 @@ ApplicationWindow {
             Text { text: "Exportar clip «Cine»"; color: window.colorAccent; font.pixelSize: 18; font.bold: true }
             Button {
                 text: "Exportar Cine (5s)"
-                onClicked: appController.exportCine("/tmp/cine.mp4")
+                onClicked: {
+                    var p = appController.exportCine("/tmp/cine.mp4")
+                    if (!p.startsWith("ERROR")) { appController.setVideoPath(p); tabBar.currentIndex = 3 }
+                }
             }
             Button {
                 text: "Abrir en Brawlhalla"
@@ -146,7 +150,13 @@ ApplicationWindow {
             spacing: 12
             anchors.margins: 16
             Text { text: "Teatro"; color: window.colorAccent; font.pixelSize: 18; font.bold: true }
-            Text { text: "Reproducí los MP4 exportados con tu reproductor del sistema."; color: window.colorMuted }
+            MediaPlayer { id: player; source: appController.videoPath ? "file://" + appController.videoPath : ""; videoOutput: videoOut }
+            VideoOutput { id: videoOut; Layout.fillWidth: true; Layout.fillHeight: true }
+            RowLayout {
+                Button { text: "Play"; onClicked: player.play() }
+                Button { text: "Pause"; onClicked: player.pause() }
+                Button { text: "Stop"; onClicked: player.stop() }
+            }
         }
     }
 
