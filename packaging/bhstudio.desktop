@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=BH Replay Studio
+Comment=Lee y comparte replays de Brawlhalla
+Exec=bhstudio
+Icon=bhstudio
+Type=Application
+Categories=Game;Utility;
+Terminal=false
+EOF
