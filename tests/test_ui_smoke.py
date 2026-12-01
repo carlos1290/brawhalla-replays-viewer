@@ -11,7 +11,7 @@ from PySide6.QtQml import QQmlApplicationEngine
 
 
 def test_qml_loads() -> None:
-    QGuiApplication([])
+    QGuiApplication.instance() or QGuiApplication([])
     engine = QQmlApplicationEngine()
     from pathlib import Path
 

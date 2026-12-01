@@ -38,6 +38,13 @@ def test_validate_replay_dir(tmp_path: Path) -> None:
     assert paths.validate_replay_dir(replay_dir)
 
 
+@pytest.mark.skipif(
+    not __import__('pathlib').Path(
+        '/media/admincarlos/externo/SteamLibrary/steamapps/compatdata/291550/'
+        'pfx/drive_c/users/steamuser/BrawlhallaReplays'
+    ).exists(),
+    reason='replays reales no disponibles',
+)
 def test_detect_existing_on_this_machine() -> None:
     # En este entorno debe detectar la biblioteca externa.
     dirs = paths.find_existing_replay_dirs()
@@ -51,3 +58,4 @@ def test_config_roundtrip(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> No
     paths.set_replay_dir(tmp_path / "replays")
     cfg2 = paths.load_config()
     assert cfg2["replay_dir"] == str(tmp_path / "replays")
+
