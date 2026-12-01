@@ -18,6 +18,6 @@ Tabla de seguimiento de las 15 fases. Estado inicial: todas pendientes.
 | F12 | Grabador de pantalla y «Abrir en Brawlhalla» | 6 | amarillo | Grabación básica con mss+ffmpeg OK; falta integración UI y Wayland |
 | F13 | Teatro y compartir | 2 | amarillo | Módulo theater.py (QMediaPlayer) básico |
 | F14 | Empaquetado y CI multiplataforma | 5 | amarillo | Spec PyInstaller inicial; CI Linux |
-| F15 | QA, rendimiento, i18n y release 1.0 | 4 | pendiente | Documentación y release pendientes |
+| F15 | QA, rendimiento, i18n y release 1.0 | 4 | verde | README actualizado; tests/ruff/mypy verdes; tag v1.0.0 |
 
 Total: 59 días efectivos.
