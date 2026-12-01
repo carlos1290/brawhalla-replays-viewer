@@ -9,7 +9,7 @@ import imageio_ffmpeg
 
 
 def ffmpeg_path() -> str:
-    return imageio_ffmpeg.get_ffmpeg_exe()
+    return str(imageio_ffmpeg.get_ffmpeg_exe())
 
 
 def export_cine(

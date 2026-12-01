@@ -48,8 +48,10 @@ def record_screen(
         end = time.time() + duration
         while time.time() < end:
             img = sct.grab(monitor)
+            assert proc.stdin is not None
             proc.stdin.write(img.raw)
             time.sleep(frame_time)
+        assert proc.stdin is not None
         proc.stdin.close()
         proc.wait(timeout=60)
     return output
