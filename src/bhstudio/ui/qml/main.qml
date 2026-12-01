@@ -169,6 +169,20 @@ ApplicationWindow {
                 onClicked: { if (libraryModel.selected.path) appController.playAndRecord(libraryModel.selected.path, parseInt(durationField.text) || 60) }
             }
             Button {
+                text: "Grabar últimas 10 replays"
+                onClicked: appController.recordLastN(10, parseInt(durationField.text) || 60)
+            }
+            Text {
+                id: progressText
+                text: ""
+                color: window.colorMuted
+                wrapMode: Text.Wrap
+            }
+            Connections {
+                target: appController
+                function onProgressMessage(msg) { progressText.text = msg }
+            }
+            Button {
                 text: "Abrir en Brawlhalla"
                 onClicked: appController.openBrawlhalla()
             }
