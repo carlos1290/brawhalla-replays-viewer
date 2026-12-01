@@ -24,5 +24,4 @@ if command -v update-desktop-database >/dev/null 2>&1; then
 fi
 
 echo "Instalado. Busca 'BH Replay Studio' en el menú de aplicaciones."
-EOF
 

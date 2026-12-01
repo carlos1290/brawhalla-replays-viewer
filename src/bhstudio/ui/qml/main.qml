@@ -154,13 +154,19 @@ ApplicationWindow {
                 text: "Copiar replay y abrir Brawlhalla"
                 onClicked: { if (libraryModel.selected.path) appController.playInBrawlhalla(libraryModel.selected.path) }
             }
-            Button {
-                text: "Grabar gameplay (30s)"
-                onClicked: appController.recordGameplay(30)
+            TextField {
+                id: durationField
+                text: "60"
+                placeholderText: "Duración (s)"
+                validator: IntValidator { bottom: 1; top: 3600 }
             }
             Button {
-                text: "Reproducir en Brawlhalla y grabar (60s)"
-                onClicked: { if (libraryModel.selected.path) appController.playAndRecord(libraryModel.selected.path, 60) }
+                text: "Grabar gameplay"
+                onClicked: appController.recordGameplay(parseInt(durationField.text) || 60)
+            }
+            Button {
+                text: "Reproducir en Brawlhalla y grabar"
+                onClicked: { if (libraryModel.selected.path) appController.playAndRecord(libraryModel.selected.path, parseInt(durationField.text) || 60) }
             }
             Button {
                 text: "Abrir en Brawlhalla"
