@@ -4,13 +4,15 @@ from __future__ import annotations
 
 from typing import Any
 
-from PySide6.QtCore import QAbstractListModel, QModelIndex, Qt, Slot
+from PySide6.QtCore import QAbstractListModel, QModelIndex, Qt, Slot, Signal, Property
 
 from bhstudio.core import catalog, library, paths
 
 
 class ReplayLibraryModel(QAbstractListModel):
     """Modelo liviano de la biblioteca para QML."""
+
+    selectedChanged = Signal()
 
     PathRole = Qt.ItemDataRole.UserRole + 1
     PlaylistIdRole = Qt.ItemDataRole.UserRole + 2
@@ -30,6 +32,7 @@ class ReplayLibraryModel(QAbstractListModel):
         library.migrate(self._conn)
         self._text_filter = ""
         self._playlist_filter: int | None = None
+        self._selected: dict = {}
 
     def rowCount(self, parent: QModelIndex | None = None) -> int:  # type: ignore[override]
         if parent is None:
@@ -89,6 +92,48 @@ class ReplayLibraryModel(QAbstractListModel):
     def setPlaylistFilter(self, playlist_id: int) -> None:
         self._playlist_filter = None if playlist_id < 0 else playlist_id
         self.refresh()
+
+    @Property("QVariantMap", notify=selectedChanged)
+    def selected(self) -> dict:
+        return self._selected
+
+    @Slot(str)
+    def selectReplay(self, path: str) -> None:
+        from bhstudio.core.replay import parse_file, InvalidReplayError
+        from bhstudio.core import catalog
+
+        try:
+            replay = parse_file(path)
+        except InvalidReplayError:
+            self._selected = {"error": "No se pudo leer el replay"}
+            self.selectedChanged.emit()
+            return
+        settings = replay.settings
+        rules = (
+            f"{settings.duration}s · {settings.starting_lives} stocks · "
+            f"daño {settings.damage_multiplier}% · vel {settings.game_speed}%"
+        )
+        players = []
+        for p in replay.players:
+            legends = ", ".join(catalog.legend_name(h.hero_id) for h in p.heroes)
+            players.append(
+                {
+                    "name": p.name,
+                    "team": p.team,
+                    "is_bot": p.is_bot,
+                    "legends": legends,
+                }
+            )
+        self._selected = {
+            "path": path,
+            "stage": catalog.stage_name(replay.level_id),
+            "playlist": catalog.playlist_name(replay.header.playlist_id),
+            "rules": rules,
+            "players": players,
+            "length_ms": replay.length_ms,
+            "result": ", ".join(f"{eid}:{score}" for eid, score in (replay.results[-1].scores.items() if replay.results else [])),
+        }
+        self.selectedChanged.emit()
 
     def refresh(self) -> None:
         self.beginResetModel()
