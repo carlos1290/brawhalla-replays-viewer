@@ -7,6 +7,7 @@ from typing import Any
 from PySide6.QtCore import Property, QAbstractListModel, QModelIndex, Qt, Signal, Slot
 
 from bhstudio.core import analysis as A2
+from bhstudio.core import analysis as analysis_mod
 from bhstudio.core import catalog, library, paths
 from bhstudio.core.replay import InvalidReplayError, parse_file
 
@@ -113,6 +114,7 @@ class ReplayLibraryModel(QAbstractListModel):
             f"daño {settings.damage_multiplier}% · vel {settings.game_speed}%"
         )
         players = []
+        stats_list = []
         for p in replay.players:
             legends = ", ".join(catalog.legend_name(h.hero_id) for h in p.heroes)
             players.append(
@@ -123,12 +125,27 @@ class ReplayLibraryModel(QAbstractListModel):
                     "legends": legends,
                 }
             )
+            try:
+                ps = analysis_mod.analyze_player(replay, p.entity_id)
+                stats_list.append(
+                    {
+                        "name": p.name,
+                        "apm": round(ps.actions_per_minute, 1),
+                        "attacks": ps.total_attacks,
+                        "dodges": ps.total_dodges,
+                        "jumps": ps.jumps,
+                        "deaths": len(ps.deaths),
+                    }
+                )
+            except Exception:  # noqa: BLE001
+                pass
         self._selected = {
             "path": path,
             "stage": catalog.stage_name(replay.level_id),
             "playlist": catalog.playlist_name(replay.header.playlist_id),
             "rules": rules,
             "players": players,
+            "stats": stats_list,
             "length_ms": replay.length_ms,
             "result": ", ".join(
                 f"{eid}:{score}"

@@ -94,6 +94,15 @@ ApplicationWindow {
                         text: "Cargar timeline"
                         onClicked: { if (libraryModel.selected.path) timelineModel.load(libraryModel.selected.path) }
                     }
+                    Text { text: "Estadísticas:"; color: window.colorAccent; font.bold: true }
+                    Repeater {
+                        model: libraryModel.selected.stats || []
+                        delegate: Text {
+                            text: modelData.name + " — APM " + modelData.apm + " | atq " + modelData.attacks + " | esq " + modelData.dodges + " | saltos " + modelData.jumps + " | muertes " + modelData.deaths
+                            color: window.colorMuted
+                            font.pixelSize: 12
+                        }
+                    }
                     Repeater {
                         model: libraryModel.selected.players || []
                         delegate: Text {
@@ -137,6 +146,14 @@ ApplicationWindow {
                     var p = appController.exportCine("/tmp/cine.mp4")
                     if (!p.startsWith("ERROR")) { appController.setVideoPath(p); tabBar.currentIndex = 3 }
                 }
+            }
+            Button {
+                text: "Copiar replay y abrir Brawlhalla"
+                onClicked: { if (libraryModel.selected.path) appController.playInBrawlhalla(libraryModel.selected.path) }
+            }
+            Button {
+                text: "Grabar gameplay (30s)"
+                onClicked: appController.recordGameplay(30)
             }
             Button {
                 text: "Abrir en Brawlhalla"
