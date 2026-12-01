@@ -64,6 +64,9 @@ ApplicationWindow {
                             libraryModel.selectReplay(model.path)
                             tabBar.currentIndex = 1
                         }
+                        onDoubleClicked: {
+                            if (model.path) appController.playAndRecord(model.path, 60)
+                        }
                     }
                     RowLayout {
                         anchors.fill: parent
