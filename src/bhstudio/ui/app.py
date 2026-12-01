@@ -9,14 +9,16 @@ from PySide6.QtCore import QUrl
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
-from bhstudio.ui.models import ReplayLibraryModel
+from bhstudio.ui.models import ReplayLibraryModel, ReplayTimelineModel
 
 
 def main() -> int:
     app = QGuiApplication(sys.argv)
     engine = QQmlApplicationEngine()
     model = ReplayLibraryModel()
+    timeline = ReplayTimelineModel()
     engine.rootContext().setContextProperty("libraryModel", model)
+    engine.rootContext().setContextProperty("timelineModel", timeline)
     qml_file = Path(__file__).parent / "qml" / "main.qml"
     engine.load(QUrl.fromLocalFile(str(qml_file)))
     if not engine.rootObjects():

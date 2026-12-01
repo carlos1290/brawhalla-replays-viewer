@@ -89,6 +89,7 @@ ApplicationWindow {
                 Text { text: "Reglas: " + (libraryModel.selected.rules || ""); color: window.colorMuted; wrapMode: Text.Wrap }
                 Text { text: "Resultado: " + (libraryModel.selected.result || ""); color: window.colorText }
                 Text { text: "Duración: " + ((libraryModel.selected.lengthMs || 0) / 1000).toFixed(0) + "s"; color: window.colorMuted }
+                Button { text: "Cargar timeline"; onClicked: { if (libraryModel.selected.path) timelineModel.load(libraryModel.selected.path) } }
                 Repeater {
                     model: libraryModel.selected.players || []
                     delegate: Text {
@@ -96,6 +97,13 @@ ApplicationWindow {
                         color: window.colorText
                         font.pixelSize: 13
                     }
+                }
+                ListView {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 200
+                    model: timelineModel
+                    clip: true
+                    delegate: Text { text: model.timestamp + "ms " + model.player + ": " + model.action; color: window.colorMuted; font.pixelSize: 11 }
                 }
                 Item { Layout.fillHeight: true }
             }

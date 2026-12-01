@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from PySide6.QtCore import QAbstractListModel, QModelIndex, Qt, Slot, Signal, Property
+from PySide6.QtCore import Property, QAbstractListModel, QModelIndex, Qt, Signal, Slot
 
+from bhstudio.core import analysis as A2
 from bhstudio.core import catalog, library, paths
+from bhstudio.core.replay import InvalidReplayError, parse_file
 
 
 class ReplayLibraryModel(QAbstractListModel):
@@ -32,7 +34,7 @@ class ReplayLibraryModel(QAbstractListModel):
         library.migrate(self._conn)
         self._text_filter = ""
         self._playlist_filter: int | None = None
-        self._selected: dict = {}
+        self._selected: dict[str, Any] = {}
 
     def rowCount(self, parent: QModelIndex | None = None) -> int:  # type: ignore[override]
         if parent is None:
@@ -69,7 +71,7 @@ class ReplayLibraryModel(QAbstractListModel):
             return row["players"]
         return None
 
-    def roleNames(self) -> dict[int, bytes]:  # type: ignore[override]
+    def roleNames(self) -> dict[int, Any]:
         return {
             self.PathRole: b"path",
             self.PlaylistIdRole: b"playlistId",
@@ -93,15 +95,12 @@ class ReplayLibraryModel(QAbstractListModel):
         self._playlist_filter = None if playlist_id < 0 else playlist_id
         self.refresh()
 
-    @Property("QVariantMap", notify=selectedChanged)
-    def selected(self) -> dict:
+    @Property(dict, notify=selectedChanged)
+    def selected(self) -> dict[str, Any]:
         return self._selected
 
     @Slot(str)
     def selectReplay(self, path: str) -> None:
-        from bhstudio.core.replay import parse_file, InvalidReplayError
-        from bhstudio.core import catalog
-
         try:
             replay = parse_file(path)
         except InvalidReplayError:
@@ -131,7 +130,12 @@ class ReplayLibraryModel(QAbstractListModel):
             "rules": rules,
             "players": players,
             "length_ms": replay.length_ms,
-            "result": ", ".join(f"{eid}:{score}" for eid, score in (replay.results[-1].scores.items() if replay.results else [])),
+            "result": ", ".join(
+                f"{eid}:{score}"
+                for eid, score in (
+                    replay.results[-1].scores.items() if replay.results else []
+                )
+            ),
         }
         self.selectedChanged.emit()
 
@@ -198,4 +202,82 @@ class ReplayLibraryModel(QAbstractListModel):
 
         with contextlib.suppress(Exception):
             self._conn.close()
+
+
+
+
+class ReplayTimelineModel(QAbstractListModel):
+    """Eventos de timeline para el visor de replay."""
+
+    TimestampRole = Qt.ItemDataRole.UserRole + 1
+    PlayerRole = Qt.ItemDataRole.UserRole + 2
+    ActionRole = Qt.ItemDataRole.UserRole + 3
+
+    def __init__(self, parent: Any = None) -> None:
+        super().__init__(parent)
+        self._events: list[dict[str, Any]] = []
+        self._length_ms = 0
+
+    def rowCount(self, parent: QModelIndex | None = None) -> int:  # type: ignore[override]
+        if parent is None:
+            parent = QModelIndex()
+        if parent.isValid():
+            return 0
+        return len(self._events)
+
+    def data(self, index: QModelIndex, role: int = Qt.ItemDataRole.DisplayRole) -> Any:  # type: ignore[override]
+        if not index.isValid() or index.row() >= len(self._events):
+            return None
+        ev = self._events[index.row()]
+        if role == self.TimestampRole:
+            return ev["timestamp"]
+        if role == self.PlayerRole:
+            return ev["player"]
+        if role == self.ActionRole:
+            return ev["action"]
+        if role == Qt.ItemDataRole.DisplayRole:
+            return f"{ev['timestamp']}ms {ev['player']}: {ev['action']}"
+        return None
+
+    def roleNames(self) -> dict[int, Any]:
+        return {
+            self.TimestampRole: b"timestamp",
+            self.PlayerRole: b"player",
+            self.ActionRole: b"action",
+        }
+
+    @Property(int)
+    def lengthMs(self) -> int:
+        return self._length_ms
+
+    @Slot(str)
+    def load(self, path: str) -> None:
+        self.beginResetModel()
+        self._events = []
+        self._length_ms = 0
+        try:
+            replay = parse_file(path)
+        except InvalidReplayError:
+            self.endResetModel()
+            return
+        self._length_ms = replay.length_ms
+        for entity_id, inputs in replay.inputs.items():
+            player = replay.player(entity_id)
+            name = player.name if player else str(entity_id)
+            try:
+                actions = A2.extract_actions(list(inputs))
+            except Exception:
+                actions = []
+            if actions:
+                for a in actions:
+                    self._events.append(
+                        {"timestamp": a.timestamp, "player": name, "action": a.name}
+                    )
+            else:
+                for inp in inputs:
+                    self._events.append(
+                        {"timestamp": inp.timestamp, "player": name, "action": str(inp.flags)}
+                    )
+        self._events.sort(key=lambda e: e["timestamp"])
+        self.endResetModel()
 
