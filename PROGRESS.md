@@ -11,7 +11,7 @@ Tabla de seguimiento de las 15 fases. Estado inicial: todas pendientes.
 | F05 | Catálogo de leyendas, escenarios y modos | 2 | verde | fallback visible; stages/playlists resuelven; tests verdes |
 | F06 | Assets: descarga, caché y placeholders | 3 | verde | tests assets verdes; hash inválido re-descarga |
 | F07 | Shell QML y design system Brawlhalla | 5 | verde | smoke QML offscreen OK; componentes base |
-| F08 | Pantalla Biblioteca | 4 | pendiente | |
+| F08 | Pantalla Biblioteca | 4 | verde | QAbstractListModel + ListView + filtros; smoke/model tests verdes |
 | F09 | Panel derecho «Match Card» | 3 | pendiente | |
 | F10 | Visor de replay: timeline y transporte | 6 | pendiente | |
 | F11 | Export «Cine» | 7 | pendiente | |
