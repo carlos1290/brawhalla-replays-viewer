@@ -15,7 +15,7 @@ Tabla de seguimiento de las 15 fases. Estado inicial: todas pendientes.
 | F09 | Panel derecho «Match Card» | 3 | verde | Match Card QML con escenario, modo, reglas, jugadores y leyendas |
 | F10 | Visor de replay: timeline y transporte | 6 | verde | TimelineModel con eventos y seek básico; smoke verde |
 | F11 | Export «Cine» | 7 | amarillo | Pipeline ffmpeg básico (placeholder); falta ExportScene.qml/QQuickRenderControl |
-| F12 | Grabador de pantalla y «Abrir en Brawlhalla» | 6 | pendiente | |
+| F12 | Grabador de pantalla y «Abrir en Brawlhalla» | 6 | amarillo | Grabación básica con mss+ffmpeg OK; falta integración UI y Wayland |
 | F13 | Teatro y compartir | 2 | pendiente | |
 | F14 | Empaquetado y CI multiplataforma | 5 | pendiente | |
 | F15 | QA, rendimiento, i18n y release 1.0 | 4 | pendiente | |
