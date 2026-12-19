@@ -27,6 +27,16 @@ uv run python -m bhstudio.ui.app
 - `src/bhstudio/capture/`: grabador de pantalla.
 - `tests/`: pruebas unitarias y de integración.
 
+## Objetivos a futuro
+
+Las fases que quedaron en amarillo siguen como issues, una tarea por issue:
+
+- [#2 Integrar el grabador en la UI y soportar Wayland](https://github.com/carlos1290/brawhalla-replays-viewer/issues/2)
+- [#3 Completar el teatro y compartir](https://github.com/carlos1290/brawhalla-replays-viewer/issues/3)
+- [#4 Terminar el empaquetado PyInstaller y la CI multiplataforma](https://github.com/carlos1290/brawhalla-replays-viewer/issues/4)
+
+El seguimiento de las 15 fases está en [`PROGRESS.md`](PROGRESS.md).
+
 ## Licencia
 
 MIT (parser basado en kikouwuwu/brawlhalla-replay-analyzer, MIT).
